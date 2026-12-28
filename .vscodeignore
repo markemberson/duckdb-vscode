@@ -1,5 +1,6 @@
 .vscode/**
 .vscode-test/**
+.devcontainer/**
 .github/**
 src/**
 docs/**

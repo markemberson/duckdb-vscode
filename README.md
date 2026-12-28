@@ -352,6 +352,23 @@ Maximum history entries to keep (default: `1000`).
 
 ---
 
+## Development
+
+To develop in a container, install Docker and the VS Code Dev Containers extension, then open this repository and select **Dev Containers: Reopen in Container**. The container uses Node.js 22, matching CI, and runs `npm ci` on creation. Its `node_modules` volume keeps Linux native dependencies separate from any host installation. Re-run `npm ci` in the container after dependency changes.
+
+Run the same checks as CI from the container terminal:
+
+```sh
+npm run lint
+npm run compile
+npm run test:unit
+xvfb-run -a npm test
+```
+
+The integration tests launch VS Code under a virtual display and may download a VS Code build on their first run. Use the existing **Run Extension** launch configuration to debug the extension.
+
+---
+
 ## License
 
 MIT
